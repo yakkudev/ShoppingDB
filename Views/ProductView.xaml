@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingDB.ViewModels"
+             x:Class="ShoppingDB.Views.ProductView"
+             x:DataType="viewModels:ProductVM">
+
+    <Grid ColumnDefinitions="50,10*,5*,3*,50" HorizontalOptions="Fill">
+        <CheckBox IsChecked="{Binding IsTicked}" Grid.Column="0" />
+        <HorizontalStackLayout Grid.Column="1">
+
+            <Label Text="{Binding Name}"
+                   FontSize="Small"
+                   VerticalTextAlignment="Center"
+                   Margin="0,0,10,0"/>
+            <Label Text="{Binding FormattedStoreName}"
+                   TextColor="{StaticResource SecondaryDarkText}"
+                   Margin="0,0,10,0"
+                   VerticalTextAlignment="Center"/>
+            <Label Text="*opcjonalny*"
+                   IsVisible="{Binding IsOptional}"
+                   FontSize="Caption"
+                   VerticalTextAlignment="Center"
+                   TextColor="{StaticResource Primary}"/>
+
+        </HorizontalStackLayout>
+
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="5" Grid.Column="2">
+            <Button Text="-" Command="{Binding DecrementCommand}" Grid.Column="0" MaximumWidthRequest="45"/>
+            <Entry Text="{Binding Quantity}" Grid.Column="1" />
+            <Button Text="+" Command="{Binding IncrementCommand}" Grid.Column="2" MaximumWidthRequest="45" />
+        </Grid>
+        <Label Text="{Binding Unit}" VerticalTextAlignment="Center" Grid.Column="3"/>
+        <ImageButton Command="{Binding DeleteCommand}" Source="delete_icon.png" Grid.Column="4"/>
+
+    </Grid>
+</ContentView>

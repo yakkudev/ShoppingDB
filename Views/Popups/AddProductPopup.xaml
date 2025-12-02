@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<popups:BasePopup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:popups="clr-namespace:ShoppingDB.Views.Popups"
+             x:Class="ShoppingDB.Views.Popups.AddProductPopup"
+             CanBeDismissedByTappingOutsideOfPopup="False">
+    <VerticalStackLayout Padding="20"
+                     Spacing="15"
+                     VerticalOptions="CenterAndExpand"
+                     HeightRequest="800"
+                     WidthRequest="400">
+        <Label Text="Add product" 
+           FontSize="20" 
+           FontAttributes="Bold"
+           HorizontalOptions="Center"/>
+
+        <Label Text="Product name*"/>
+        <Entry x:Name="ProductNameEntry"
+           Placeholder="Product name"
+           MaxLength="50"/>
+        
+        <Label Text="Quantity"/>
+        <Entry x:Name="QuantityEntry"
+               Placeholder="1"
+               Keyboard="Numeric"
+               Text="1"/>
+
+        <Label Text="Store name"/>
+        <Entry x:Name="StoreEntry"
+           Placeholder="Store name"
+           MaxLength="20"/>
+
+        <Label Text="Unit"/>
+        <Picker x:Name="UnitPicker">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>pcs.</x:String>
+                    <x:String>kg</x:String>
+                    <x:String>g</x:String>
+                    <x:String>l</x:String>
+                    <x:String>ml</x:String>
+                    <x:String>lbs</x:String>
+                    <x:String>fl oz</x:String>
+                    <x:String>oz</x:String>
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+        
+        <Label Text="Category*"/>
+        <Picker x:Name="CategoryPicker"
+                ItemDisplayBinding="{Binding Name}"/>
+
+        <Grid>
+            <Label  Text="Mark as optional"
+                    WidthRequest="130"
+                    VerticalTextAlignment="Center"
+                    HorizontalTextAlignment="End"/>
+            <CheckBox x:Name="IsOptionalCheckBox"
+                      WidthRequest="160"
+                      VerticalOptions="Center"
+                      IsChecked="False"/>
+        </Grid>
+
+        <Label x:Name="ErrorLabel"
+           TextColor="{StaticResource Primary }"
+           IsVisible="False"/>
+
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+            <Button Text="Cancel" 
+                Clicked="OnCancelClicked"/>
+            <Button Text="Add" 
+                Clicked="OnAddClicked"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</popups:BasePopup>

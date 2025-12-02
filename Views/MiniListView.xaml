@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingDB.ViewModels"
+             x:Class="ShoppingDB.Views.MiniListView"
+             x:DataType="viewModels:ShoppingListVM">
+
+    <Border Margin="10">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="20" />
+        </Border.StrokeShape>
+
+        <Grid HorizontalOptions="Fill"
+                Padding="20"
+                ColumnSpacing="10">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4*" />
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+            <Label 
+                Text="{Binding Title}"
+                FontSize="Medium"
+                LineBreakMode="TailTruncation"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center"
+                Grid.Column="0"/>
+
+            <Button Text="Open" Grid.Column="1"
+                Clicked="OpenBtn_Clicked"/>
+
+            <Button Text="Delete" Grid.Column="2"
+                Clicked="DeleteBtn_Clicked"
+                HorizontalOptions="Fill" />
+            
+            <Button Text="Rename" Grid.Column="3"
+                Clicked="RenameBtn_Clicked"
+                HorizontalOptions="Fill" />
+
+            <Button Text="Export" Grid.Column="4"
+                Clicked="ExportBtn_Clicked"
+                HorizontalOptions="Fill" />
+            
+        </Grid>
+    </Border>
+    
+</ContentView>

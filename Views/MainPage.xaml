@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingDB.ViewModels"
+             xmlns:views="clr-namespace:ShoppingDB.Views"
+             x:Class="ShoppingDB.Views.MainPage">
+
+    <ContentPage.BindingContext>
+        <viewModels:MainVM></viewModels:MainVM>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label
+                Text="Your shopping lists"
+                Style="{StaticResource Headline}"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="6*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+                <ImageButton Command="{Binding AddListCommand}" Source="add_icon.png" Margin="10" Grid.Column="0"/>
+                <ImageButton Command="{Binding ImportListCommand}" Source="upload_icon.png" Margin="10" Grid.Column="1"/>
+            </Grid>
+
+
+            <CollectionView x:Name="miniListCollection"
+                    ItemsSource="{Binding Lists}">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewModels:ShoppingListVM">
+                        <views:MiniListView/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

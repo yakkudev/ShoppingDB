@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingDB.ViewModels"
+             xmlns:views="clr-namespace:ShoppingDB.Views"
+             x:Class="ShoppingDB.Views.CategoryShoppingListView"
+             x:DataType="viewModels:ShoppingListVM">
+    <ScrollView>
+        <CollectionView ItemsSource="{Binding Categories}"
+                    Margin="30">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:ShoppingListVM">
+                    <views:CategoryView />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </ScrollView>
+</ContentView>

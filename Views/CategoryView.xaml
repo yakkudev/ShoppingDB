@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingDB.ViewModels"
+             xmlns:views="clr-namespace:ShoppingDB.Views"
+             x:Class="ShoppingDB.Views.CategoryView"
+             x:DataType="viewModels:CategoryVM">
+    
+    <VerticalStackLayout IsVisible="{Binding ShouldDisplay}" Padding="10">
+        <FlexLayout JustifyContent="SpaceBetween"
+                    AlignItems="Center"
+                    BackgroundColor="{StaticResource PrimaryDarkText}"
+                    Padding="15">
+            <FlexLayout.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ToggleExpandCommand}"/>
+            </FlexLayout.GestureRecognizers>
+            <Image Source="menu_icon.png"
+                   VerticalOptions="Center"/>
+            <Label Text="{Binding Category.Name}"
+                   TextColor="{StaticResource PrimaryDark}"
+                   FontSize="Medium"
+                   VerticalOptions="Center"/>
+            <ImageButton Command="{Binding DeleteCategoryCommand}"
+                         Source="delete_icon.png"
+                         Background="Transparent"
+                         HeightRequest="50"/>
+
+        </FlexLayout>
+
+        <VerticalStackLayout  IsVisible="{Binding IsExpanded}" Margin="30,0">
+
+            <CollectionView ItemsSource="{Binding SortedProducts}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <views:ProductView BindingContext="{Binding}" Padding="10"/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>

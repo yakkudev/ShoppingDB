@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingDB.ViewModels"
+             xmlns:views="clr-namespace:ShoppingDB.Views"
+             x:Class="ShoppingDB.Views.StoreShoppingListView"
+             x:DataType="viewModels:ShoppingListVM">
+    <VerticalStackLayout IsVisible="{Binding IsInStoreView}">
+
+        <CollectionView ItemsSource="{Binding UnpurchasedProducts}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <views:ProductView BindingContext="{Binding}" Padding="10"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentView>

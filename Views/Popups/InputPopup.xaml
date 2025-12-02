@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<popups:BasePopup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:popups="clr-namespace:ShoppingDB.Views.Popups"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="ShoppingDB.Views.Popups.InputPopup"
+             CanBeDismissedByTappingOutsideOfPopup="False">
+    <VerticalStackLayout Padding="20"
+                         Spacing="15"
+                         VerticalOptions="CenterAndExpand"
+                         HeightRequest="300"
+                         WidthRequest="300"
+                         BackgroundColor="{DynamicResource Gray950}">
+        <Label Text="{Binding Title}" 
+               FontSize="20" 
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <Label Text="{Binding Prompt}" 
+               FontSize="10" 
+               FontAttributes="Bold"/>
+
+        <Entry x:Name="EntryField"
+               Placeholder="{Binding Placeholder}"
+               MaxLength="50"/>
+
+        <Label x:Name="ErrorLabel"
+               TextColor="{StaticResource Primary}"
+               IsVisible="False"/>
+
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+            <Button Text="Cancel" 
+                    Clicked="OnCancelClicked"/>
+            <Button Text="Ok" 
+                    Clicked="OnOkClicked"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</popups:BasePopup>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<popups:BasePopup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:popups="clr-namespace:ShoppingDB.Views.Popups"
+             xmlns:util="clr-namespace:ShoppingDB.Util"
+             x:Class="ShoppingDB.Views.Popups.SetFiltersPopup"
+             CanBeDismissedByTappingOutsideOfPopup="False">
+    <VerticalStackLayout Padding="20"
+                     Spacing="15"
+                     VerticalOptions="CenterAndExpand"
+                     HeightRequest="800"
+                     WidthRequest="400">
+        <Label Text="Set filters" 
+           FontSize="20" 
+           FontAttributes="Bold"
+           HorizontalOptions="Center"/>
+
+        <Label Text="Only from store"/>
+        <Picker x:Name="StorePicker"/>
+
+        <Label Text="Order by"/>
+        <Picker x:Name="OrderByPicker"/>
+        
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+            <Button Text="Cancel" 
+                Clicked="OnCancelClicked"/>
+            <Button Text="Ok" 
+                Clicked="OnOkClicked"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</popups:BasePopup>
